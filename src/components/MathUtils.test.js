@@ -249,3 +249,11 @@ describe('MathUtils', () => {
                 ))
         ))
 })
+
+test.each(['4abc', '4,0,1', '4.0.1', '4+1'])('rejects malformed answer %s', (result) => {
+    expect(checkResult({ difficulty: MULTIPLY_INT_1_NUMBER, x: 2, y: 2, result })).toBe(false)
+})
+
+test.each(['', ' '])('rejects blank answer %j even for zero', (result) => {
+    expect(checkResult({ difficulty: SUBSTRACT_INT_1_NUMBER, x: 5, y: 5, result })).toBe(false)
+})

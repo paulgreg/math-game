@@ -119,7 +119,9 @@ const compute = ({ difficulty, x, y }) => {
 }
 
 export const checkResult = ({ difficulty, x, y, result }) => {
-    const parsedResult = parseFloat((result || '').replace(',', '.'))
+    const answer = (result || '').trim().replace(',', '.')
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(answer)) return false
+    const parsedResult = Number(answer)
     const computedResult = compute({ difficulty, x, y })
     return Math.abs(parsedResult - computedResult) < 0.000000001
 }
